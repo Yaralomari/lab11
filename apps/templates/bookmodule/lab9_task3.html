@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 Task 3</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+        table {
+            width: 60%;
+            margin: 20px auto;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Oldest Book for Each Publisher</h2>
+
+    <table>
+        <tr>
+            <th>Publisher</th>
+            <th>Oldest Book Date</th>
+        </tr>
+
+        {% for pub in publishers %}
+        <tr>
+            <td>{{ pub.name }}</td>
+            <td>{{ pub.oldest_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
