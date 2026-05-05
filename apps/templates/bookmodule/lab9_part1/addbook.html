@@ -1,0 +1,11 @@
+<h1>Add Book</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    Title: <input type="text" name="title"><br><br>
+    Author: <input type="text" name="author"><br><br>
+    Price: <input type="number" name="price"><br><br>
+
+    <button type="submit">Add</button>
+</form>

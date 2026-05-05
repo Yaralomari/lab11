@@ -1,0 +1,8 @@
+<h1>Edit Book - Part 2</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Update</button>
+</form>
