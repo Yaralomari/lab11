@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<h1>Products List</h1>
+<a href="{% url 'add_product' %}">Add Product</a>
+<br><br>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" width="120">
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'update_product' product.id %}">Update</a>
+            <a href="{% url 'delete_product' product.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

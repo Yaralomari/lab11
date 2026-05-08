@@ -7,13 +7,17 @@ from .models import BookLab9
 from .models import Publisher
 from django.db.models.functions import Coalesce
 from django.db.models import Avg, Min, Max, FloatField, Value
-
+from .models import Student2
+from .forms import Student2Form
 from .forms import BookForm
-
+from .models import Product
+from .forms import ProductForm
 from django.shortcuts import render, redirect, get_object_or_404
 
 
-
+from .models import Student
+from .forms import StudentForm
+from django.shortcuts import get_object_or_404
 
 
 def index(request):
@@ -258,3 +262,136 @@ def deletebook2(request, id):
     book = Book.objects.get(id=id)
     book.delete()
     return redirect('/books/lab9_part2/listbooks')
+
+
+
+def list_students(request):
+    students = Student.objects.all()
+    return render(request, 'bookmodule/list_students.html', {'students': students})
+
+
+def add_student(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_students')
+
+    else:
+        form = StudentForm()
+
+    return render(request, 'bookmodule/student_form.html', {'form': form})
+
+
+def update_student(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_students')
+
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request, 'bookmodule/student_form.html', {'form': form})
+
+
+def delete_student(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    student.delete()
+
+    return redirect('list_students')
+
+
+
+
+
+def list_students2(request):
+    students = Student2.objects.all()
+    return render(request, 'bookmodule/list_students2.html', {'students': students})
+
+
+def add_student2(request):
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_students2')
+
+    else:
+        form = Student2Form()
+
+    return render(request, 'bookmodule/student2_form.html', {'form': form})
+
+
+def update_student2(request, id):
+    student = get_object_or_404(Student2, id=id)
+
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_students2')
+
+    else:
+        form = Student2Form(instance=student)
+
+    return render(request, 'bookmodule/student2_form.html', {'form': form})
+
+
+def delete_student2(request, id):
+    student = get_object_or_404(Student2, id=id)
+    student.delete()
+
+    return redirect('list_students2')
+
+
+
+
+def list_products(request):
+    products = Product.objects.all()
+    return render(request, 'bookmodule/list_products.html', {'products': products})
+
+
+def add_product(request):
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_products')
+
+    else:
+        form = ProductForm()
+
+    return render(request, 'bookmodule/product_form.html', {'form': form})
+
+
+def update_product(request, id):
+    product = get_object_or_404(Product, id=id)
+
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES, instance=product)
+
+        if form.is_valid():
+            form.save()
+            return redirect('list_products')
+
+    else:
+        form = ProductForm(instance=product)
+
+    return render(request, 'bookmodule/product_form.html', {'form': form})
+
+
+def delete_product(request, id):
+    product = get_object_or_404(Product, id=id)
+    product.delete()
+
+    return redirect('list_products')
